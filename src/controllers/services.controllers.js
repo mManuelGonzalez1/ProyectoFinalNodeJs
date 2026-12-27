@@ -6,7 +6,16 @@ export const getAllServices = async (req, res) => {
     const { services, pagination } = await servicesService.getServices(
       req.validated.query,
     );
-    res.status(200).json({ status: "success", payload: services, pagination });
+    res.status(200).json({
+      status: "success",
+      payload: services,
+      total: pagination.total,
+      page: pagination.page,
+      limit: pagination.limit,
+      totalPages: pagination.totalPages,
+      hasPrevPage: pagination.hasPrevPage,
+      hasNextPage: pagination.hasNextPage,
+    });
   } catch (error) {
     res.status(500).json({ status: "error", message: error.message });
   }

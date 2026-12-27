@@ -1,5 +1,9 @@
 import { z } from "zod";
 
+export const objectIdSchema = z
+  .string()
+  .regex(/^[0-9a-fA-F]{24}$/, "Debe ser un ObjectId de MongoDB valido");
+
 const serviceName = z.string().trim().min(1, "Este campo es obligatorio");
 const numericValue = (minimum, message) =>
   z.preprocess(
@@ -42,10 +46,17 @@ const positiveInteger = (defaultValue, maximum = Number.MAX_SAFE_INTEGER) =>
     z.number().int().min(1).max(maximum),
   );
 
-export const servicesQuerySchema = z.object({
-  category: z.string().trim().min(1).optional(),
-  available: booleanValue.optional(),
-  page: positiveInteger(1),
-  limit: positiveInteger(10, 100),
-  sort: z.enum(["asc", "desc"]).optional(),
+export const servicesQuerySchema = z
+  .object({
+    category: z.string().trim().min(1).optional(),
+    available: booleanValue.optional(),
+    page: positiveInteger(1),
+    limit: positiveInteger(10, 100),
+    sortBy: z.enum(["price", "duration"]).default("price"),
+    order: z.enum(["asc", "desc"]).default("asc"),
+  })
+  .strict();
+
+export const serviceIdParamSchema = z.object({
+  sid: objectIdSchema,
 });

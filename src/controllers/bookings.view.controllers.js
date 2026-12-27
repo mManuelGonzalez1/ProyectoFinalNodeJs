@@ -12,10 +12,10 @@ export const renderBookingForm = (req, res) => {
 };
 
 export const createBookingView = async (req, res) => {
-  const { clientName, clientEmail, date, time, status, serviceId } = req.body;
-  const values = { clientName, clientEmail, date, time, status, serviceId };
+  const { clientName, clientEmail, date, time, serviceId } = req.body;
+  const values = { clientName, clientEmail, date, time, serviceId };
 
-  if (!clientName || !clientEmail || !date || !time || !status || !serviceId) {
+  if (!clientName || !clientEmail || !date || !time || !serviceId) {
     return res.status(400).render("booking-form", {
       title: "Agendar una cita",
       error: "Completa todos los campos para agendar la cita.",

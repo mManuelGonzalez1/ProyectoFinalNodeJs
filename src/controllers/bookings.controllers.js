@@ -23,20 +23,13 @@ export const getBookingsById = async (req, res) => {
 
 export const createBooking = async (req, res) => {
   try {
-    const { clientName, clientEmail, date, time, status } = req.body;
-    if (!clientName || !clientEmail || !date || !time) {
-      return res.status(400).json({
-        status: "error",
-        message: "Faltan datos, por favor ingresalos para mostrar la info",
-      });
-    }
-
+    const { clientName, clientEmail, date, time } = req.validated.body;
     const newBooking = await bookingService.createBooking({
       clientName,
       clientEmail,
       date,
       time,
-      status: status || "pending",
+      status: "pending",
     });
     res.status(201).json({
       status: "success",

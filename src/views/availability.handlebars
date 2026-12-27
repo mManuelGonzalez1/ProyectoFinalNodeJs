@@ -1,0 +1,32 @@
+<main class="services-page">
+  <header class="services-header">
+    <p class="services-eyebrow">Disponibilidad</p>
+    <h1 class="services-title">{{title}}</h1>
+  </header>
+
+  {{#if services.length}}
+    <div class="services-grid">
+      {{#each services}}
+        <article class="service-card">
+          <div class="service-card__top">
+            <span class="service-category">{{category}}</span>
+            <span class="service-availability">Disponible</span>
+          </div>
+          <h2 class="service-card__title">{{name}}</h2>
+          <p class="service-card__description">{{description}}</p>
+          <footer class="service-card__footer">
+            <p class="service-price">
+              <span class="service-price__label">Precio</span>
+              {{price}}
+            </p>
+            <a class="service-card__button" href="/services/{{_id}}">Ver detalles</a>
+          </footer>
+        </article>
+      {{/each}}
+    </div>
+  {{else}}
+    <div class="services-empty">
+      <h2 class="services-empty__title">No hay servicios disponibles</h2>
+    </div>
+  {{/if}}
+</main>

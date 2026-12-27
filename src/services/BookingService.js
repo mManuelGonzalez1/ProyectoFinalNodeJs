@@ -5,26 +5,15 @@ export class BookingService {
     this.repository = new BookingsRepository();
   }
   async createBooking(BookingData) {
-    const { clientName, clientEmail, date, time, status, serviceId } =
+    const { clientName, clientEmail, date, time, serviceId } =
       BookingData;
-    if (
-      !BookingData.clientName ||
-      !BookingData.clientEmail ||
-      !BookingData.date ||
-      !BookingData.time ||
-      !BookingData.status
-    ) {
-      const error = new Error("Por favor completa todos los campos");
-      error.statusCode = 400;
-      throw error;
-    }
     const services = serviceId ? [{ service: serviceId, quantity: 1 }] : [];
     const newBooking = {
       clientName,
       clientEmail,
       date,
       time,
-      status,
+      status: "pending",
       services,
     };
     return this.repository.create(newBooking);

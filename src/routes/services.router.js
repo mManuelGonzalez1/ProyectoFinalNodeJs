@@ -10,6 +10,7 @@ import { validateRequest } from "../middlewares/validation.middleware.js";
 import {
   createServiceSchema,
   servicesQuerySchema,
+  serviceIdParamSchema,
   updateServiceSchema,
 } from "../schemas/service.schema.js";
 
@@ -21,7 +22,11 @@ router.get(
   getAllServices,
 );
 
-router.get("/:sid", getServiceId);
+router.get(
+  "/:sid",
+  validateRequest({ params: serviceIdParamSchema }),
+  getServiceId,
+);
 
 router.post(
   "/",
@@ -31,10 +36,14 @@ router.post(
 
 router.put(
   "/:sid",
-  validateRequest({ body: updateServiceSchema }),
+  validateRequest({ params: serviceIdParamSchema, body: updateServiceSchema }),
   updateServices,
 );
 
-router.delete("/:sid", removeService);
+router.delete(
+  "/:sid",
+  validateRequest({ params: serviceIdParamSchema }),
+  removeService,
+);
 
 export default router;

@@ -16,15 +16,19 @@ const bookingsSchema = new mongoose.Schema(
       type: String,
       required: true,
       trim: true,
+      match: /^\d{4}-\d{2}-\d{2}$/,
     },
     time: {
       type: String,
       required: true,
       trim: true,
+      match: /^([01]\d|2[0-3]):[0-5]\d$/,
     },
     status: {
       type: String,
       required: true,
+      enum: ["pending", "confirmed", "cancelled"],
+      default: "pending",
       trim: true,
     },
     services: [

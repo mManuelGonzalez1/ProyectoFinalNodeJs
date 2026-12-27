@@ -33,12 +33,14 @@ export class ServicesService {
     return await this.repository.addService(newService);
   }
   async getServices(query) {
-    if (query === undefined) {
-      const { services } = await this.repository.getAll();
-      return services;
-    }
-
-    const { category, available, page = 1, limit = 10, sort } = query;
+    const {
+      category,
+      available,
+      page = 1,
+      limit = 10,
+      sortBy = "price",
+      order = "asc",
+    } = query || {};
     const filter = {};
     if (category) {
       filter.category = category;
@@ -48,13 +50,7 @@ export class ServicesService {
     }
 
     const skip = (page - 1) * limit;
-    let sortOption = {};
-    if (sort === "asc") {
-      sortOption = { price: 1 };
-    }
-    if (sort === "desc") {
-      sortOption = { price: -1 };
-    }
+    const sortOption = { [sortBy]: order === "desc" ? -1 : 1 };
 
     const { services, total } = await this.repository.getAll(
       filter,
@@ -72,7 +68,7 @@ export class ServicesService {
         total,
         totalPages,
         hasNextPage: page < totalPages,
-        hasPreviousPage: page > 1 && total > 0,
+        hasPrevPage: page > 1 && total > 0,
       },
     };
   }
